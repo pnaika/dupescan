@@ -27,11 +27,27 @@ A fast, local-first duplicate file scanner with side-by-side preview and safe (T
 git clone https://github.com/pnaika/dupescan.git
 cd dupescan
 
-# 2. Install dependencies for both server and client
+# 2. Install all dependencies (root + server + client)
 npm run install:all
-
-# 3. Start both servers (requires two terminals, or use the shortcut below)
 ```
+
+### Run as a desktop app (Electron)
+
+```bash
+npm run electron:dev
+```
+
+This starts the Express server, Vite dev server, and Electron window all at once.
+
+### Build a distributable
+
+```bash
+npm run electron:build
+```
+
+Outputs a `.dmg` (macOS), `.exe` installer (Windows), or `.AppImage` (Linux) into `release/`.
+
+### Run in the browser instead
 
 **Terminal 1 — backend API:**
 ```bash
@@ -45,13 +61,7 @@ npm run dev:client
 
 Then open **http://localhost:5173** in your browser.
 
-> The frontend (Vite, port 5173) proxies all `/api/*` requests to the backend (Express, port 5174). Both must be running at the same time.
-
-### One-liner (background processes)
-
-```bash
-npm run dev:server & npm run dev:client
-```
+> The frontend (Vite, port 5173) proxies all `/api/*` requests to the backend (Express, port 5174).
 
 ## Usage
 
@@ -71,6 +81,9 @@ npm run dev:server & npm run dev:client
 
 ```
 dupescan/
+├── electron/
+│   ├── main.js           Electron main process (spawns server, creates window)
+│   └── preload.js        Context bridge (platform info)
 ├── server/
 │   ├── index.js          Express API server (scan, delete, preview, reveal)
 │   └── package.json
@@ -92,7 +105,7 @@ dupescan/
 │   │   ├── App.jsx               Thin orchestration layer
 │   │   └── styles.css            Design tokens + all component styles
 │   └── package.json
-└── package.json          Root scripts (install:all, dev:server, dev:client)
+└── package.json          Root scripts + electron-builder config
 ```
 
 ## API reference
