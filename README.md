@@ -24,7 +24,7 @@ A fast, local-first duplicate file scanner with side-by-side preview and safe (T
 
 ```bash
 # 1. Clone
-git clone https://github.com/your-username/dupescan.git
+git clone https://github.com/pnaika/dupescan.git
 cd dupescan
 
 # 2. Install dependencies for both server and client
